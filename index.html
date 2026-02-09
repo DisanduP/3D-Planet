@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>3D Planet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet"><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css'><link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="space"></div>
+
+<div id="moon-info" class="moon is-hidden">
+  <h2 class="moon__title">🌕 Moon Info</h2>
+  <div class="moon__divider"></div>
+  <p class="moon__info"><strong>Type:</strong> <span id="moon__type"></span></p>
+  <p class="moon__info"><strong>Radius:</strong> <span id="moon__radius"></span></p>
+  <p class="moon__info"><strong>Speed:</strong> <span id="moon__speed"></span></p>
+</div>
+
+<svg style="position: absolute" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <defs>
+    <filter id="glitch" x="0" y="0">
+      <feColorMatrix in="SourceGraphic" mode="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+      <feOffset in="r" result="r">
+        <animate id="rAnim" attributeName="dx" attributeType="XML" values="0; -5; 0; -18; -2; -4; 0 ;-3; 0" dur="0.2s" repeatCount="1" />
+      </feOffset>
+
+      <feColorMatrix in="SourceGraphic" mode="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+      <feOffset in="g" result="g">
+        <animate id="gAnim" attributeName="dx" attributeType="XML" values="0; 0; 0; -3; 0; 8; 0 ;-1; 0" dur="0.15s" repeatCount="1" />
+      </feOffset>
+
+      <feColorMatrix in="SourceGraphic" mode="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+      <feOffset in="b" result="b">
+        <animate id="bAnim" attributeName="dx" attributeType="XML" values="0; 3; -1; 4; 0; 2; 0 ;18; 0" dur="0.35s" repeatCount="1" />
+      </feOffset>
+
+      <feBlend in="r" in2="g" mode="screen" result="blend" />
+      <feBlend in="blend" in2="b" mode="screen" result="blend" />
+    </filter>
+  </defs>
+</svg>
+    <script src='https://unpkg.com/three@0.158.0/build/three.min.js'></script>
+<script src='https://unpkg.com/gsap@3/dist/gsap.min.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
